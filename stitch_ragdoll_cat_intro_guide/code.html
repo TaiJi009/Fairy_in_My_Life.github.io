@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ragdoll Guide | The Living Canvas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#e6b0c0",
+                    "on-secondary": "#fdf7ff",
+                    "outline-variant": "#b4b0ba",
+                    "on-primary-fixed-variant": "#41297c",
+                    "on-tertiary-container": "#5f3845",
+                    "on-primary-fixed": "#1e0053",
+                    "on-secondary-fixed": "#423c50",
+                    "surface-container-highest": "#e5e1eb",
+                    "surface-container": "#f1ecf5",
+                    "surface-container-high": "#ebe6f0",
+                    "inverse-surface": "#0e0e11",
+                    "primary-dim": "#5b4497",
+                    "secondary-container": "#e8def8",
+                    "surface-dim": "#ddd8e3",
+                    "primary-fixed": "#bba2fd",
+                    "on-primary": "#fdf7ff",
+                    "on-tertiary-fixed-variant": "#6a414f",
+                    "on-error-container": "#6e0523",
+                    "surface": "#fdf8fd",
+                    "tertiary-container": "#f4bdce",
+                    "tertiary": "#7e5361",
+                    "on-surface-variant": "#605e67",
+                    "primary-fixed-dim": "#ad95ef",
+                    "on-tertiary-fixed": "#492532",
+                    "error": "#a8364b",
+                    "inverse-primary": "#bba2fd",
+                    "secondary-fixed-dim": "#dad0ea",
+                    "secondary-fixed": "#e8def8",
+                    "error-dim": "#6b0221",
+                    "secondary": "#635c71",
+                    "surface-container-low": "#f7f2f9",
+                    "on-primary-container": "#381e72",
+                    "background": "#fdf8fd",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#333139",
+                    "error-container": "#f97386",
+                    "surface-bright": "#fdf8fd",
+                    "tertiary-fixed": "#f4bdce",
+                    "surface-variant": "#e5e1eb",
+                    "primary-container": "#bba2fd",
+                    "on-error": "#fff7f7",
+                    "tertiary-dim": "#704755",
+                    "surface-tint": "#6750a5",
+                    "on-secondary-fixed-variant": "#5f586e",
+                    "on-secondary-container": "#554e64",
+                    "primary": "#6750a5",
+                    "inverse-on-surface": "#9f9ca1",
+                    "on-background": "#333139",
+                    "outline": "#7c7983",
+                    "on-tertiary": "#fff7f7",
+                    "secondary-dim": "#565065"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+        .blob {
+            position: absolute;
+            z-index: -1;
+            filter: blur(100px);
+            opacity: 0.2;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- Blobs for "Visual Soul" -->
+<div class="blob bg-primary-fixed w-[500px] h-[500px] -top-48 -left-48"></div>
+<div class="blob bg-tertiary-container w-[600px] h-[600px] top-1/4 -right-48"></div>
+<div class="blob bg-primary-fixed w-[400px] h-[400px] bottom-1/4 -left-24"></div>
+<!-- Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border-b border-violet-100/15 flex justify-between items-center px-8 py-4 max-w-full shadow-sm">
+<span class="text-xl font-bold text-violet-900 dark:text-violet-100 font-headline tracking-tight">Ragdoll Guide</span>
+<div class="hidden md:flex gap-8 items-center font-medium tracking-tight">
+<a class="text-violet-700 dark:text-violet-300 font-bold border-b-2 border-violet-700 dark:border-violet-300 pb-1" href="#about">About</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-violet-600 transition-colors duration-300" href="#looks">Looks</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-violet-600 transition-colors duration-300" href="#care">Care</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-violet-600 transition-colors duration-300" href="#health">Health</a>
+</div>
+<button class="bg-primary hover:scale-95 transition-all duration-300 px-6 py-2 rounded-full text-on-primary font-bold text-sm">Adopt</button>
+</nav>
+<main class="relative pt-24 space-y-32 mb-32">
+<!-- 1. Hero Section -->
+<section class="px-8 max-w-7xl mx-auto text-center lg:text-left flex flex-col lg:flex-row items-center gap-16" id="about">
+<div class="flex-1 space-y-8">
+<div class="inline-flex items-center px-4 py-2 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold uppercase tracking-widest">
+                    The Puppy Cat
+                </div>
+<h1 class="text-6xl md:text-8xl font-bold tracking-tight text-on-surface leading-[1.1]">
+                    The Living <br/> <span class="bg-gradient-to-r from-primary to-primary-container bg-clip-text text-transparent">Canvas</span>
+</h1>
+<p class="text-xl md:text-2xl text-on-surface-variant max-w-2xl leading-relaxed">
+                    A feline of ethereal beauty and profound gentleness. Known for their propensity to go limp like a ragdoll when held, these companions bridge the gap between pet and pure affection.
+                </p>
+<div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-full font-bold shadow-lg hover:shadow-xl transition-all hover:scale-105 active:scale-95 flex items-center gap-2">
+                        Explore the Breed
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="bg-surface-container-high text-primary px-8 py-4 rounded-full font-bold hover:bg-surface-container-highest transition-all">
+                        Care Checklist
+                    </button>
+</div>
+</div>
+<div class="flex-1 relative">
+<div class="w-full aspect-square rounded-xl bg-gradient-to-tr from-surface-container-high to-surface-container shadow-2xl relative overflow-hidden flex items-center justify-center p-12">
+<span class="text-primary-fixed-dim opacity-10 absolute -bottom-10 -right-10 text-[15rem] font-bold select-none">PURE</span>
+<div class="relative z-10 text-center">
+<span class="material-symbols-outlined text-primary text-[120px] mb-6 block" style="font-variation-settings: 'FILL' 1;">pets</span>
+<h3 class="text-3xl font-bold text-on-surface">Docile Nature</h3>
+<p class="text-on-surface-variant mt-2">Signature relaxation response</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Nicknames Bento Grid -->
+<section class="px-8 max-w-7xl mx-auto">
+<h2 class="text-3xl font-bold mb-12 text-center">Names that Define Them</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-low p-10 rounded-lg space-y-6 hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary">auto_awesome</span>
+<h3 class="text-2xl font-bold">Fairy Cat</h3>
+<p class="text-on-surface-variant">Attributed to their whimsical appearance and the soft, dream-like quality of their long silken fur.</p>
+</div>
+<div class="bg-primary-container p-10 rounded-lg space-y-6 text-on-primary-container shadow-xl scale-105">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<h3 class="text-2xl font-bold">Puppy Cat</h3>
+<p class="opacity-80">Highly social and loyal, they often follow their owners from room to room just like a faithful canine friend.</p>
+<div class="flex flex-wrap gap-2 pt-4">
+<span class="bg-on-primary-container/10 px-3 py-1 rounded-full text-xs font-bold uppercase">Gentle</span>
+<span class="bg-on-primary-container/10 px-3 py-1 rounded-full text-xs font-bold uppercase">Quiet</span>
+<span class="bg-on-primary-container/10 px-3 py-1 rounded-full text-xs font-bold uppercase">Affectionate</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-10 rounded-lg space-y-6 hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary">shopping_basket</span>
+<h3 class="text-2xl font-bold">Ragdoll</h3>
+<p class="text-on-surface-variant">The literal namesake derived from their unique biological response of complete muscular relaxation when picked up.</p>
+</div>
+</div>
+</section>
+<!-- 3. History Timeline -->
+<section class="bg-surface-container-low py-24 px-8">
+<div class="max-w-4xl mx-auto">
+<h2 class="text-4xl font-bold mb-16 text-center">Tracing the Origins</h2>
+<div class="space-y-12 relative before:absolute before:left-8 before:h-full before:w-1 before:bg-primary/20">
+<div class="relative pl-24 group">
+<div class="absolute left-6 top-0 w-5 h-5 rounded-full bg-primary ring-8 ring-surface-container-low z-10 group-hover:scale-125 transition-transform"></div>
+<h4 class="text-xl font-bold text-primary">Early 1960s, Riverside, CA</h4>
+<p class="text-on-surface-variant mt-2 text-lg">Ann Baker discovers a feral white long-haired cat named Josephine. After an accident, Josephine's subsequent litters exhibited an unusually docile temperament.</p>
+</div>
+<div class="relative pl-24 group">
+<div class="absolute left-6 top-0 w-5 h-5 rounded-full bg-primary ring-8 ring-surface-container-low z-10 group-hover:scale-125 transition-transform"></div>
+<h4 class="text-xl font-bold text-primary">Breed Development</h4>
+<p class="text-on-surface-variant mt-2 text-lg">Baker carefully selected kittens with the desired "limp" trait and non-matting fur, creating the foundation for the breed we love today.</p>
+</div>
+<div class="relative pl-24 group">
+<div class="absolute left-6 top-0 w-5 h-5 rounded-full bg-primary ring-8 ring-surface-container-low z-10 group-hover:scale-125 transition-transform"></div>
+<h4 class="text-xl font-bold text-primary">Global Recognition</h4>
+<p class="text-on-surface-variant mt-2 text-lg">The International Cat Association (TICA) and others recognize the Ragdoll as a distinct, regal breed known for its "gentle giant" status.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Looks & Patterns -->
+<section class="px-8 max-w-7xl mx-auto space-y-24" id="looks">
+<div class="flex flex-col md:flex-row items-center gap-16">
+<div class="flex-1 space-y-6">
+<h2 class="text-5xl font-bold tracking-tight">Ethereal Blue Eyes</h2>
+<p class="text-xl text-on-surface-variant">The hallmark of every purebred Ragdoll is their large, oval, vivid blue eyes. The intensity of blue can vary but is always striking.</p>
+<div class="flex items-center gap-4">
+<div class="w-20 h-20 rounded-full shadow-lg ring-4 ring-surface" style="background-color: #4477EE;"></div>
+<div>
+<span class="text-sm font-bold uppercase text-on-surface-variant">Signature Color</span>
+<p class="text-lg font-bold">Deep Azure Sky</p>
+</div>
+</div>
+</div>
+<div class="flex-1 grid grid-cols-2 gap-4">
+<div class="bg-surface-container p-8 rounded-xl text-center">
+<span class="text-4xl font-bold text-primary mb-2 block">3.6 - 6.8kg</span>
+<span class="text-sm text-on-surface-variant uppercase font-bold">Females</span>
+</div>
+<div class="bg-surface-container p-8 rounded-xl text-center">
+<span class="text-4xl font-bold text-primary mb-2 block">5.4 - 9.1kg</span>
+<span class="text-sm text-on-surface-variant uppercase font-bold">Males</span>
+</div>
+</div>
+</div>
+<div class="space-y-8">
+<h3 class="text-2xl font-bold text-center">The Palette of the Breed</h3>
+<div class="grid grid-cols-2 md:grid-cols-6 gap-6">
+<div class="text-center space-y-2">
+<div class="w-full aspect-square rounded-full bg-[#4E3629] shadow-inner mx-auto ring-4 ring-surface-container"></div>
+<span class="font-bold">Seal</span>
+</div>
+<div class="text-center space-y-2">
+<div class="w-full aspect-square rounded-full bg-[#8E99AF] shadow-inner mx-auto ring-4 ring-surface-container"></div>
+<span class="font-bold">Blue</span>
+</div>
+<div class="text-center space-y-2">
+<div class="w-full aspect-square rounded-full bg-[#7B3F00] shadow-inner mx-auto ring-4 ring-surface-container"></div>
+<span class="font-bold">Chocolate</span>
+</div>
+<div class="text-center space-y-2">
+<div class="w-full aspect-square rounded-full bg-[#C8A2C8] shadow-inner mx-auto ring-4 ring-surface-container"></div>
+<span class="font-bold">Lilac</span>
+</div>
+<div class="text-center space-y-2">
+<div class="w-full aspect-square rounded-full bg-[#FF4500] shadow-inner mx-auto ring-4 ring-surface-container"></div>
+<span class="font-bold">Red</span>
+</div>
+<div class="text-center space-y-2">
+<div class="w-full aspect-square rounded-full bg-[#FFFDD0] shadow-inner mx-auto ring-4 ring-surface-container"></div>
+<span class="font-bold">Cream</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-surface-container p-8 rounded-xl border-l-8 border-primary">
+<h4 class="text-xl font-bold mb-4">Colorpoint</h4>
+<p class="text-on-surface-variant">Classic points (ears, face, feet, tail) in a darker shade with no white markings allowed.</p>
+</div>
+<div class="bg-surface-container p-8 rounded-xl border-l-8 border-primary">
+<h4 class="text-xl font-bold mb-4">Mitted</h4>
+<p class="text-on-surface-variant">Dark points but with "white mittens" on the front paws and "white boots" on the back legs.</p>
+</div>
+<div class="bg-surface-container p-8 rounded-xl border-l-8 border-primary">
+<h4 class="text-xl font-bold mb-4">Bicolor</h4>
+<p class="text-on-surface-variant">Features an inverted 'V' white marking on the face, white legs, and a white chest/underbelly.</p>
+</div>
+</div>
+</section>
+<!-- 5. Temperament -->
+<section class="max-w-7xl mx-auto px-8">
+<div class="bg-primary text-on-primary rounded-xl overflow-hidden flex flex-col md:flex-row items-stretch shadow-2xl">
+<div class="flex-1 p-12 lg:p-20 space-y-8">
+<h2 class="text-5xl font-bold leading-tight">The Gentle Spirit</h2>
+<p class="text-xl opacity-90 leading-relaxed">
+                        Ragdolls are not "high-intensity" cats. They prefer staying low to the ground and are often found relaxing on the sofa rather than the top of a bookshelf.
+                    </p>
+<div class="p-6 bg-white/10 rounded-lg flex items-start gap-4">
+<span class="material-symbols-outlined text-tertiary-container">warning</span>
+<div>
+<span class="font-bold uppercase tracking-wide text-sm">Indoor Priority</span>
+<p class="text-sm mt-1">Due to their lack of aggression and trusting nature, Ragdolls should remain strictly indoor cats for their own safety.</p>
+</div>
+</div>
+</div>
+<div class="w-full md:w-1/3 bg-primary-dim p-12 flex items-center justify-center">
+<div class="text-center space-y-4">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'FILL' 1;">weekend</span>
+<h4 class="text-2xl font-bold uppercase tracking-widest">Laid-Back</h4>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Daily Care -->
+<section class="px-8 max-w-7xl mx-auto space-y-16" id="care">
+<div class="text-center max-w-2xl mx-auto space-y-4">
+<h2 class="text-4xl font-bold">Living with Royalty</h2>
+<p class="text-on-surface-variant">Daily care for a Ragdoll is about maintaining that silk-like coat and ensuring their social needs are met.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="bg-surface-container p-8 rounded-lg space-y-4">
+<span class="material-symbols-outlined text-primary text-3xl">brush</span>
+<h4 class="font-bold text-xl">Grooming</h4>
+<p class="text-sm text-on-surface-variant">Brush twice weekly with a steel comb to prevent tangles. Their fur rarely mats, making maintenance easy.</p>
+</div>
+<div class="bg-surface-container p-8 rounded-lg space-y-4">
+<span class="material-symbols-outlined text-primary text-3xl">restaurant</span>
+<h4 class="font-bold text-xl">Nutrition</h4>
+<p class="text-sm text-on-surface-variant">Require high-protein diets. Use a 7-day transition rule when switching food brands to avoid upset.</p>
+</div>
+<div class="bg-surface-container p-8 rounded-lg space-y-4">
+<span class="material-symbols-outlined text-primary text-3xl">clean_hands</span>
+<h4 class="font-bold text-xl">Hygiene</h4>
+<p class="text-sm text-on-surface-variant">Keep the litter box pristine; Ragdolls can be fastidious about cleanliness. Trim nails every 2-3 weeks.</p>
+</div>
+<div class="bg-surface-container p-8 rounded-lg space-y-4">
+<span class="material-symbols-outlined text-primary text-3xl">toys</span>
+<h4 class="font-bold text-xl">Enrichment</h4>
+<p class="text-sm text-on-surface-variant">Gentle play sessions and interactive toys. They love fetching soft balls and puzzle feeders.</p>
+</div>
+</div>
+</section>
+<!-- 7. Health Section -->
+<section class="bg-surface-container-low py-24 px-8" id="health">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div class="space-y-8">
+<h2 class="text-4xl font-bold">Longevity &amp; Wellness</h2>
+<p class="text-xl text-on-surface-variant">With proper care and indoor living, a Ragdoll can be your companion for nearly two decades.</p>
+<div class="bg-white p-8 rounded-xl shadow-sm border border-outline-variant/10 space-y-4">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-error">ecg_heart</span>
+<h4 class="font-bold">HCM Screening</h4>
+</div>
+<p class="text-on-surface-variant">Hypertrophic Cardiomyopathy is a genetic risk. Ensure your breeder provides DNA clearances for both parents.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-6">
+<div class="flex items-center gap-6 bg-surface-container p-6 rounded-xl">
+<div class="text-3xl font-bold text-primary">12-17</div>
+<div class="font-medium text-on-surface-variant">Years Average Lifespan</div>
+</div>
+<div class="flex items-center gap-6 bg-surface-container p-6 rounded-xl">
+<div class="text-3xl font-bold text-primary">Annual</div>
+<div class="font-medium text-on-surface-variant">Veterinary Wellness Exam</div>
+</div>
+<div class="flex items-center gap-6 bg-surface-container p-6 rounded-xl">
+<div class="text-3xl font-bold text-primary">Twice</div>
+<div class="font-medium text-on-surface-variant">Daily Dental Care Routine</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 8. Self-Check Module -->
+<section class="px-8 max-w-4xl mx-auto">
+<div class="bg-white border-2 border-primary-container rounded-xl p-10 space-y-8 shadow-xl">
+<div class="text-center">
+<h2 class="text-3xl font-bold">Is a Ragdoll right for you?</h2>
+<p class="text-on-surface-variant mt-2">Evaluate your lifestyle against these breed traits</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-4">
+<h4 class="text-primary font-bold uppercase text-xs tracking-widest">Pros (The Matches)</h4>
+<ul class="space-y-3">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500 text-sm">check_circle</span> You want a "lap cat" personality</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500 text-sm">check_circle</span> You have kids or other pets</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500 text-sm">check_circle</span> You prefer a quiet household</li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="text-error font-bold uppercase text-xs tracking-widest">Cons (The Considerations)</h4>
+<ul class="space-y-3">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-error text-sm">cancel</span> You are away from home 10+ hours</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-error text-sm">cancel</span> You suffer from cat allergies</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-error text-sm">cancel</span> You want an active, leaping cat</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- 9. Adoption Guide -->
+<section class="max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-2 gap-16">
+<div class="space-y-6">
+<h2 class="text-4xl font-bold">Bringing Home Royalty</h2>
+<p class="text-xl text-on-surface-variant">The first few days are critical for a Ragdoll to feel secure. Start small and expand their world slowly.</p>
+<div class="space-y-4">
+<div class="flex items-start gap-4">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm shrink-0">1</div>
+<p class="pt-1"><b>Safe Room First:</b> Start them in a small room with their food, bed, and litter to prevent being overwhelmed.</p>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm shrink-0">2</div>
+<p class="pt-1"><b>Scent Exchange:</b> Swap blankets between new and resident pets before direct face-to-face contact.</p>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm shrink-0">3</div>
+<p class="pt-1"><b>Gradual Intro:</b> Open the door slightly to allow them to explore the rest of the home at their own pace.</p>
+</div>
+</div>
+</div>
+<div class="bg-tertiary-container/30 rounded-xl p-12 flex flex-col justify-center">
+<h3 class="text-2xl font-bold mb-4">Reputable Breeder Checklist</h3>
+<ul class="space-y-4 font-medium">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-tertiary">check</span> Registered with TICA or CFA</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-tertiary">check</span> Written health guarantees</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-tertiary">check</span> Kittens kept until 12-14 weeks</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-tertiary">check</span> Parents have clear genetic testing</li>
+</ul>
+</div>
+</section>
+<!-- 10. Fun Corner -->
+<section class="px-8 max-w-7xl mx-auto space-y-12">
+<h2 class="text-4xl font-bold text-center">Did You Know?</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container p-8 rounded-xl text-center space-y-4">
+<span class="material-symbols-outlined text-primary text-5xl">lightbulb</span>
+<p class="font-medium italic">Ragdolls are born completely white and develop their color patterns as they grow older.</p>
+</div>
+<div class="bg-surface-container p-8 rounded-xl text-center space-y-4">
+<span class="material-symbols-outlined text-primary text-5xl">schedule</span>
+<p class="font-medium italic">They take much longer to mature than other breeds, not reaching full size and coat until 4 years old.</p>
+</div>
+<div class="bg-surface-container p-8 rounded-xl text-center space-y-4">
+<span class="material-symbols-outlined text-primary text-5xl">water_drop</span>
+<p class="font-medium italic">Many Ragdolls are fascinated by water and may even try to join you in the shower!</p>
+</div>
+</div>
+<!-- Tip Carousel Mockup -->
+<div class="bg-surface-container-highest p-12 rounded-xl text-center max-w-2xl mx-auto border-t-4 border-primary">
+<span class="text-xs font-bold uppercase tracking-widest text-primary mb-4 block">Tip of the Day</span>
+<p class="text-2xl font-medium text-on-surface">"Always pick up a Ragdoll using both hands—one under the front legs and one supporting their hindquarters to help them feel safe when they go limp."</p>
+<div class="flex justify-center gap-2 mt-8">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<div class="w-2 h-2 rounded-full bg-primary/20"></div>
+<div class="w-2 h-2 rounded-full bg-primary/20"></div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-50 dark:bg-slate-950 w-full py-12 px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="text-center md:text-left">
+<span class="font-bold text-violet-900 dark:text-violet-100 text-xl font-headline">Ragdoll Guide</span>
+<p class="text-slate-500 text-sm mt-1">Educational content compiled from public sources; not veterinary advice</p>
+</div>
+<div class="flex gap-8 text-sm font-medium">
+<a class="text-slate-500 hover:text-violet-600 transition-colors" href="#">Terms</a>
+<a class="text-slate-500 hover:text-violet-600 transition-colors" href="#">Privacy</a>
+<a class="text-slate-500 hover:text-violet-600 transition-colors" href="#">Resources</a>
+</div>
+<div class="text-slate-500 text-sm">
+            © 2024 Ethereal Felines
+        </div>
+</footer>
+</body></html>
